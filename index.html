@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aditya | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="particle-bg" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Aditya portfolio home">
+      <span class="brand-mark">A</span>
+      <span>Aditya</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Developer portfolio</p>
+        <h1>Aditya Bunna builds clean web experiences and practical space-tech projects.</h1>
+        <p class="hero-text">
+          Student developer at BMS College of Engineering, working across web design,
+          Python, data projects, and astronomy-driven ideas.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#work">View Work</a>
+          <a class="button secondary" href="https://www.linkedin.com/in/aditya-bunna-1914343b5/" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Portfolio preview">
+        <div class="portrait-card">
+          <div class="portrait-top">
+            <span class="status-dot"></span>
+            <span>BMS College of Engineering</span>
+          </div>
+          <div class="portrait-frame">
+            <div class="portrait-grid">
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="portrait-initial">A</div>
+          </div>
+          <div class="stat-row">
+            <div>
+              <strong>6+</strong>
+              <span>Projects</span>
+            </div>
+            <div>
+              <strong>3</strong>
+              <span>Focus areas</span>
+            </div>
+          </div>
+        </div>
+        <div class="floating-note note-one">
+          <span>Frontend</span>
+          <strong>Responsive UI</strong>
+        </div>
+        <div class="floating-note note-two">
+          <span>Singularity</span>
+          <strong>Space club</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <div class="section-heading">
+        <p class="eyebrow">Selected work</p>
+        <h2>Projects with clear purpose and polished execution.</h2>
+      </div>
+      <div class="project-grid">
+        <article class="project-card accent-green">
+          <div class="project-media">
+            <span class="window-dot"></span>
+            <span class="window-dot"></span>
+            <span class="window-dot"></span>
+            <div class="chart-bars">
+              <i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+          <div class="project-content">
+            <p>Machine Learning</p>
+            <h3>Galaxy Redshift Predictor</h3>
+            <span>Predicts redshift values from galaxy features using a clear Python workflow.</span>
+          </div>
+        </article>
+        <article class="project-card accent-blue">
+          <div class="project-media">
+            <span class="window-dot"></span>
+            <span class="window-dot"></span>
+            <span class="window-dot"></span>
+            <div class="meteor-line"></div>
+          </div>
+          <div class="project-content">
+            <p>Data Detection</p>
+            <h3>Meteor Event Analyzer</h3>
+            <span>Reads event data, highlights likely meteor activity, and exports useful reports.</span>
+          </div>
+        </article>
+        <article class="project-card accent-coral">
+          <div class="project-media">
+            <span class="window-dot"></span>
+            <span class="window-dot"></span>
+            <span class="window-dot"></span>
+            <div class="ui-lines">
+              <i></i><i></i><i></i>
+            </div>
+          </div>
+          <div class="project-content">
+            <p>Web Design</p>
+            <h3>Personal Portfolio</h3>
+            <span>A fast, responsive portfolio designed to make academic and project work easy to scan.</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="section split-section">
+      <div class="section-heading compact">
+        <p class="eyebrow">Skills</p>
+        <h2>Useful tools, thoughtfully applied.</h2>
+      </div>
+      <div class="skill-list">
+        <div class="skill-item">
+          <span>01</span>
+          <div>
+            <h3>Frontend Development</h3>
+            <p>HTML, CSS, JavaScript, responsive layout, interaction polish.</p>
+          </div>
+        </div>
+        <div class="skill-item">
+          <span>02</span>
+          <div>
+            <h3>Python Projects</h3>
+            <p>Data parsing, automation, model experiments, clean project structure.</p>
+          </div>
+        </div>
+        <div class="skill-item">
+          <span>03</span>
+          <div>
+            <h3>Astronomy & Space Community</h3>
+            <p>Member of Singularity, the space and astronomy club of BMS College of Engineering.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section club-section">
+      <div class="section-heading compact">
+        <p class="eyebrow">Space club</p>
+        <h2>Member of Singularity at BMSCE.</h2>
+      </div>
+      <div class="club-panel">
+        <p>
+          Singularity is the Astronomical Society of BMS College of Engineering, a
+          student-run community focused on astronomy, space exploration, technical
+          workshops, stargazing sessions, seminars, and space-related learning.
+        </p>
+      <a class="text-link" href="https://in.linkedin.com/company/singularity-bmsce" target="_blank" rel="noreferrer">View Singularity</a>
+      </div>
+    </section>
+
+    <section class="section github-section">
+      <div class="section-heading compact">
+        <p class="eyebrow">GitHub</p>
+        <h2>Code, projects, and experiments.</h2>
+      </div>
+      <div class="github-panel">
+        <div class="github-icon" aria-hidden="true">
+          <span></span>
+        </div>
+        <div>
+          <h3>AdityaBunna07</h3>
+          <p>
+            Explore my repositories, project code, and development experiments on GitHub.
+          </p>
+          <a class="button secondary" href="https://github.com/AdityaBunna07" target="_blank" rel="noreferrer">Open GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section personal-section">
+      <div class="section-heading compact">
+        <p class="eyebrow">Personal</p>
+        <h2>Boyfriend of Varshini.</h2>
+      </div>
+      <div class="personal-panel">
+        <p>
+          Beyond projects and college life, Varshini is a special part of my story.
+          This portfolio carries a little personal pride too.
+        </p>
+      </div>
+    </section>
+
+    <section id="about" class="section about-section">
+      <div>
+        <p class="eyebrow">About</p>
+        <h2>I like building things that connect code, curiosity, and space.</h2>
+      </div>
+      <p>
+        I am Aditya Bunna, a BMS College of Engineering student developing projects
+        across web development, Python, and data. As a member of Singularity, I am
+        especially interested in how programming can support astronomy, space science,
+        and practical technical exploration.
+      </p>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2>Have a project idea?</h2>
+      </div>
+      <a class="button primary" href="https://www.linkedin.com/in/aditya-bunna-1914343b5/" target="_blank" rel="noreferrer">Connect on LinkedIn</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Aditya</span>
+    <a href="#top">Back to top</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
