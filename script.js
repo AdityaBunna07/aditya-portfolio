@@ -25,7 +25,7 @@ const observer = new IntersectionObserver(
   { threshold: 0.16 }
 );
 
-document.querySelectorAll(".project-card, .skill-item, .club-panel, .github-panel, .personal-panel, .about-section, .contact-section")
+document.querySelectorAll(".project-card, .skill-item, .club-panel, .github-panel, .about-section, .contact-section")
   .forEach((element) => observer.observe(element));
 
 if (particleCanvas instanceof HTMLCanvasElement) {

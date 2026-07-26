@@ -217,7 +217,6 @@ h3 {
 .skill-item,
 .club-panel,
 .github-panel,
-.personal-panel,
 .contact-section {
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -518,16 +517,14 @@ h3 {
 .skill-item p,
 .about-section > p,
 .club-panel p,
-.github-panel p,
-.personal-panel p {
+.github-panel p {
   margin: 8px 0 0;
   color: var(--muted);
   line-height: 1.65;
 }
 
 .club-section,
-.github-section,
-.personal-section {
+.github-section {
   display: grid;
   grid-template-columns: 0.82fr 1fr;
   gap: 42px;
@@ -535,8 +532,7 @@ h3 {
 }
 
 .club-panel,
-.github-panel,
-.personal-panel {
+.github-panel {
   padding: 28px;
   border-left: 7px solid var(--blue);
   opacity: 0;
@@ -552,13 +548,8 @@ h3 {
   border-left-color: var(--ink);
 }
 
-.personal-panel {
-  border-left-color: var(--coral);
-}
-
 .club-panel p,
-.github-panel p,
-.personal-panel p {
+.github-panel p {
   margin: 0;
   font-size: 1.05rem;
 }
@@ -619,8 +610,7 @@ h3 {
 }
 
 .club-panel.is-visible,
-.github-panel.is-visible,
-.personal-panel.is-visible {
+.github-panel.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -695,7 +685,6 @@ h3 {
   .split-section,
   .club-section,
   .github-section,
-  .personal-section,
   .about-section {
     grid-template-columns: 1fr;
   }
