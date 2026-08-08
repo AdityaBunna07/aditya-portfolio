@@ -329,25 +329,40 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Multi-Photo Post Gallery Thumbnail Switcher
+  // Multi-Media Post Gallery & Video Switcher
   const thumbBtns = document.querySelectorAll(".post-gallery-thumbs .thumb-btn");
   thumbBtns.forEach((btn) => {
-    btn.addEventListener("click", (e) => {
+    btn.addEventListener("click", () => {
       const container = btn.closest(".post-media-gallery");
       if (!container) return;
 
+      const videoBox = container.querySelector(".post-video-container");
+      const videoElem = container.querySelector(".continuous-loop-video");
       const mainBox = container.querySelector(".post-gallery-main");
       const mainImg = container.querySelector("#post-2-featured-img");
       const captionText = container.querySelector("#post-2-caption-text");
 
-      const newImg = btn.getAttribute("data-img") || "";
-      const newCaption = btn.getAttribute("data-caption") || "";
+      const type = btn.getAttribute("data-type") || "image";
 
-      if (mainImg) mainImg.setAttribute("src", newImg);
-      if (captionText) captionText.textContent = newCaption;
-      if (mainBox) {
-        mainBox.setAttribute("data-zoom-img", newImg);
-        mainBox.setAttribute("data-zoom-caption", newCaption);
+      if (type === "video") {
+        if (videoBox) videoBox.classList.add("active");
+        if (mainBox) mainBox.classList.add("hide");
+        if (videoElem) {
+          videoElem.play().catch(() => {});
+        }
+      } else {
+        if (videoBox) videoBox.classList.remove("active");
+        if (mainBox) mainBox.classList.remove("hide");
+
+        const newImg = btn.getAttribute("data-img") || "";
+        const newCaption = btn.getAttribute("data-caption") || "";
+
+        if (mainImg) mainImg.setAttribute("src", newImg);
+        if (captionText) captionText.textContent = newCaption;
+        if (mainBox) {
+          mainBox.setAttribute("data-zoom-img", newImg);
+          mainBox.setAttribute("data-zoom-caption", newCaption);
+        }
       }
 
       // Update active thumbnail state

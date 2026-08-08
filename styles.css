@@ -568,6 +568,24 @@ a {
   box-shadow: 0 0 30px rgba(56, 189, 248, 0.5);
 }
 
+.profile-portrait-img {
+  width: 114px;
+  height: 114px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 3px solid var(--accent-cyan);
+  box-shadow: 0 0 30px rgba(56, 189, 248, 0.6), inset 0 0 15px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  z-index: 1;
+}
+
+.profile-portrait-img:hover {
+  transform: scale(1.06);
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 40px rgba(192, 132, 252, 0.7);
+}
+
 .avatar-status {
   display: inline-flex;
   align-items: center;
@@ -1196,10 +1214,79 @@ a {
   transform: translateY(0);
 }
 
-/* Multi-Photo Post Gallery */
+/* Multi-Media Post Gallery */
 .post-media-gallery {
   width: 100%;
   margin-bottom: 18px;
+}
+
+.post-video-container {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #040609;
+  margin-bottom: 10px;
+  display: none;
+}
+
+.post-video-container.active {
+  display: block;
+}
+
+.post-gallery-main.hide {
+  display: none !important;
+}
+
+.continuous-loop-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-overlay-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(4, 6, 9, 0.88);
+  border: 1px solid var(--border-bright);
+  color: var(--accent-emerald);
+  font-size: 0.76rem;
+  font-weight: 800;
+  backdrop-filter: blur(12px);
+  z-index: 2;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+}
+
+.green-pulse {
+  background: var(--accent-emerald);
+  box-shadow: 0 0 10px var(--accent-emerald);
+}
+
+.video-thumb-icon {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  color: #040609;
+  font-size: 0.65rem;
+  font-weight: 900;
+  z-index: 2;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
 }
 
 .post-gallery-main {
@@ -1242,7 +1329,7 @@ a {
 
 .post-gallery-thumbs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 8px;
 }
 

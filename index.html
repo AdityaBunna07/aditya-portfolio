@@ -108,7 +108,7 @@
 
           <div class="profile-avatar-wrapper">
             <div class="avatar-ring"></div>
-            <div class="portrait-initial">AB</div>
+            <img class="profile-portrait-img" src="assets/aditya_profile.jpg" alt="Aditya Bunna — AI & ML Engineer">
             <div class="avatar-status">
               <span class="online-dot"></span>
               <span>AI Intern @ FlyRank</span>
@@ -439,9 +439,21 @@
             </div>
           </div>
           
-          <!-- Interactive Multi-Photo Gallery -->
+          <!-- Interactive Multi-Media Post Gallery with Continuous Looping Video -->
           <div class="post-media-gallery">
-            <div class="post-gallery-main zoomable-media" id="post-gallery-main-2" data-zoom-img="assets/arduino_3dprint_assembly.jpg" data-zoom-caption="🛠️ Workbench Mechanical Clock Assembly & Circuitry">
+            <div class="post-video-container active" id="post-2-video-box">
+              <video class="continuous-loop-video" autoplay loop muted playsinline poster="assets/arduino_3dprint_assembly.jpg">
+                <source src="assets/arduino_hardware_demo.mp4" type="video/mp4">
+                <source src="assets/3dprint_demo.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+              <div class="video-overlay-pill">
+                <span class="pulse-dot green-pulse"></span>
+                <span>▶ CONTINUOUS DEMO VIDEO</span>
+              </div>
+            </div>
+
+            <div class="post-gallery-main zoomable-media hide" id="post-gallery-main-2" data-zoom-img="assets/arduino_3dprint_assembly.jpg" data-zoom-caption="🛠️ Workbench Mechanical Clock Assembly & Circuitry">
               <img id="post-2-featured-img" src="assets/arduino_3dprint_assembly.jpg" alt="Arduino 3D Printing Hardware Assembly" loading="lazy">
               <div class="gallery-caption-pill">
                 <span class="pulse-dot"></span>
@@ -451,16 +463,22 @@
                 <span>🔍 Click to View Full Image</span>
               </div>
             </div>
+
             <div class="post-gallery-thumbs">
-              <button class="thumb-btn active" data-img="assets/arduino_3dprint_assembly.jpg" data-caption="🛠️ Mechanical Clock Workbench Setup" type="button" aria-label="View assembly setup">
+              <button class="thumb-btn active" data-type="video" data-caption="🎬 Continuous 3D Printing & Motor Demo Video" type="button" aria-label="View looping video demo">
+                <div class="video-thumb-icon">▶</div>
+                <img src="assets/arduino_3dprint_assembly.jpg" alt="Video demo thumbnail">
+                <span>Loop Video</span>
+              </button>
+              <button class="thumb-btn" data-type="image" data-img="assets/arduino_3dprint_assembly.jpg" data-caption="🛠️ Mechanical Clock Workbench Setup" type="button" aria-label="View assembly setup">
                 <img src="assets/arduino_3dprint_assembly.jpg" alt="Assembly thumbnail">
                 <span>Assembly</span>
               </button>
-              <button class="thumb-btn" data-img="assets/arduino_3dprint_printerbed.jpg" data-caption="🖨️ Precision 3D Printed Clock Gear Rings & Hands" type="button" aria-label="View 3D printer bed">
+              <button class="thumb-btn" data-type="image" data-img="assets/arduino_3dprint_printerbed.jpg" data-caption="🖨️ Precision 3D Printed Clock Gear Rings & Hands" type="button" aria-label="View 3D printer bed">
                 <img src="assets/arduino_3dprint_printerbed.jpg" alt="Printer Bed thumbnail">
                 <span>Print Bed</span>
               </button>
-              <button class="thumb-btn" data-img="assets/arduino_3dprint_wormgear.jpg" data-caption="⚡ Microcontroller & Stepper Motor Worm Gear Drive" type="button" aria-label="View motor & circuit">
+              <button class="thumb-btn" data-type="image" data-img="assets/arduino_3dprint_wormgear.jpg" data-caption="⚡ Microcontroller & Stepper Motor Worm Gear Drive" type="button" aria-label="View motor & circuit">
                 <img src="assets/arduino_3dprint_wormgear.jpg" alt="Motor Drive thumbnail">
                 <span>Motor Drive</span>
               </button>
