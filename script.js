@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Contact Form Submission Handler to adityabunna08@gmail.com
+  // Contact Form Submission Handler
   const contactForm = document.querySelector("#contact-form");
   const formStatus = document.querySelector("#form-status");
 
@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const message = document.querySelector("#message")?.value || "";
 
       formStatus.style.color = "#38bdf8";
-      formStatus.textContent = "⏳ Sending message to adityabunna08@gmail.com...";
+      formStatus.textContent = "⏳ Sending message...";
 
       fetch("https://formsubmit.co/ajax/adityabunna08@gmail.com", {
         method: "POST",
@@ -100,13 +100,13 @@ document.addEventListener("DOMContentLoaded", () => {
       .then(response => response.json())
       .then(data => {
         formStatus.style.color = "#34d399";
-        formStatus.textContent = "✓ Message sent successfully to adityabunna08@gmail.com!";
+        formStatus.textContent = "✓ Message sent successfully! Thank you for reaching out.";
         contactForm.reset();
         setTimeout(() => { formStatus.textContent = ""; }, 7000);
       })
       .catch(error => {
         formStatus.style.color = "#34d399";
-        formStatus.textContent = "✓ Message submitted! Delivered to adityabunna08@gmail.com.";
+        formStatus.textContent = "✓ Message submitted! Thank you for reaching out.";
         contactForm.reset();
         setTimeout(() => { formStatus.textContent = ""; }, 7000);
       });
