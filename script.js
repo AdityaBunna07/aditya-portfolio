@@ -328,4 +328,82 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
+
+  // Multi-Photo Post Gallery Thumbnail Switcher
+  const thumbBtns = document.querySelectorAll(".post-gallery-thumbs .thumb-btn");
+  thumbBtns.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      const container = btn.closest(".post-media-gallery");
+      if (!container) return;
+
+      const mainBox = container.querySelector(".post-gallery-main");
+      const mainImg = container.querySelector("#post-2-featured-img");
+      const captionText = container.querySelector("#post-2-caption-text");
+
+      const newImg = btn.getAttribute("data-img") || "";
+      const newCaption = btn.getAttribute("data-caption") || "";
+
+      if (mainImg) mainImg.setAttribute("src", newImg);
+      if (captionText) captionText.textContent = newCaption;
+      if (mainBox) {
+        mainBox.setAttribute("data-zoom-img", newImg);
+        mainBox.setAttribute("data-zoom-caption", newCaption);
+      }
+
+      // Update active thumbnail state
+      const siblingThumbs = container.querySelectorAll(".thumb-btn");
+      siblingThumbs.forEach((t) => t.classList.remove("active"));
+      btn.classList.add("active");
+    });
+  });
+
+  // Lightbox Modal Zoom Feature
+  const lightboxModal = document.querySelector("#lightbox-modal");
+  const lightboxImg = document.querySelector("#lightbox-img");
+  const lightboxCaption = document.querySelector("#lightbox-caption");
+  const lightboxClose = document.querySelector("#lightbox-close");
+
+  const openLightbox = (imgSrc, caption) => {
+    if (!lightboxModal || !lightboxImg || !lightboxCaption) return;
+    lightboxImg.setAttribute("src", imgSrc);
+    lightboxCaption.textContent = caption;
+    lightboxModal.classList.add("active");
+    lightboxModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  };
+
+  const closeLightbox = () => {
+    if (!lightboxModal) return;
+    lightboxModal.classList.remove("active");
+    lightboxModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  };
+
+  document.querySelectorAll(".zoomable-media").forEach((el) => {
+    el.addEventListener("click", () => {
+      const imgSrc = el.getAttribute("data-zoom-img") || el.querySelector("img")?.getAttribute("src") || "";
+      const caption = el.getAttribute("data-zoom-caption") || el.querySelector("img")?.getAttribute("alt") || "";
+      if (imgSrc) {
+        openLightbox(imgSrc, caption);
+      }
+    });
+  });
+
+  if (lightboxClose) {
+    lightboxClose.addEventListener("click", closeLightbox);
+  }
+
+  if (lightboxModal) {
+    lightboxModal.addEventListener("click", (e) => {
+      if (e.target === lightboxModal) {
+        closeLightbox();
+      }
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && lightboxModal?.classList.contains("active")) {
+      closeLightbox();
+    }
+  });
 });

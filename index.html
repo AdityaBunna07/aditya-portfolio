@@ -395,8 +395,11 @@
               <span>#FlyRank</span> <span>#AIIntern</span> <span>#ArtificialIntelligence</span> <span>#MachineLearning</span> <span>#BMSCE</span>
             </div>
           </div>
-          <div class="post-media-preview">
-            <img src="assets/flyrank_internship.png" alt="FlyRank AI Internship Announcement" loading="lazy">
+          <div class="post-media-preview zoomable-media" data-zoom-img="assets/flyrank_internship_post.jpg" data-zoom-caption="FlyRank AI — Machine Learning Engineering Intern Announcement">
+            <img src="assets/flyrank_internship_post.jpg" alt="FlyRank AI Internship Announcement" loading="lazy">
+            <div class="media-hover-overlay">
+              <span>🔍 Click to View Full Image</span>
+            </div>
           </div>
           <div class="post-footer">
             <div class="post-stats">
@@ -429,15 +432,41 @@
               ⚙️ Hands-on project exploring <strong>Engineering, 3D Printing, and Arduino</strong>!
             </p>
             <p>
-              Integrating custom 3D printed mechanical components with Arduino microcontrollers and firmware logic to turn physical prototypes into functional automated systems.
+              Integrating custom 3D printed mechanical components with Arduino microcontrollers, ULN2003 stepper drivers, and worm gear transmission logic to turn physical prototypes into functional automated systems.
             </p>
             <div class="post-hashtags">
               <span>#Engineering</span> <span>#3DPrinting</span> <span>#Arduino</span> <span>#Hardware</span> <span>#EmbeddedSystems</span> <span>#BMSCE</span>
             </div>
           </div>
-          <div class="post-media-preview">
-            <img src="assets/arduino_3dprinting.png" alt="Arduino 3D Printing Engineering Project" loading="lazy">
+          
+          <!-- Interactive Multi-Photo Gallery -->
+          <div class="post-media-gallery">
+            <div class="post-gallery-main zoomable-media" id="post-gallery-main-2" data-zoom-img="assets/arduino_3dprint_assembly.jpg" data-zoom-caption="🛠️ Workbench Mechanical Clock Assembly & Circuitry">
+              <img id="post-2-featured-img" src="assets/arduino_3dprint_assembly.jpg" alt="Arduino 3D Printing Hardware Assembly" loading="lazy">
+              <div class="gallery-caption-pill">
+                <span class="pulse-dot"></span>
+                <span id="post-2-caption-text">🛠️ Mechanical Clock Workbench Setup</span>
+              </div>
+              <div class="media-hover-overlay">
+                <span>🔍 Click to View Full Image</span>
+              </div>
+            </div>
+            <div class="post-gallery-thumbs">
+              <button class="thumb-btn active" data-img="assets/arduino_3dprint_assembly.jpg" data-caption="🛠️ Mechanical Clock Workbench Setup" type="button" aria-label="View assembly setup">
+                <img src="assets/arduino_3dprint_assembly.jpg" alt="Assembly thumbnail">
+                <span>Assembly</span>
+              </button>
+              <button class="thumb-btn" data-img="assets/arduino_3dprint_printerbed.jpg" data-caption="🖨️ Precision 3D Printed Clock Gear Rings & Hands" type="button" aria-label="View 3D printer bed">
+                <img src="assets/arduino_3dprint_printerbed.jpg" alt="Printer Bed thumbnail">
+                <span>Print Bed</span>
+              </button>
+              <button class="thumb-btn" data-img="assets/arduino_3dprint_wormgear.jpg" data-caption="⚡ Microcontroller & Stepper Motor Worm Gear Drive" type="button" aria-label="View motor & circuit">
+                <img src="assets/arduino_3dprint_wormgear.jpg" alt="Motor Drive thumbnail">
+                <span>Motor Drive</span>
+              </button>
+            </div>
           </div>
+
           <div class="post-footer">
             <div class="post-stats">
               <span>👍 76 Likes • 💬 18 Comments</span>
@@ -717,6 +746,15 @@
     </div>
   </footer>
 
-  <script src="script.js?v=400"></script>
+  <!-- Image Lightbox Zoom Modal -->
+  <div class="lightbox-modal" id="lightbox-modal" aria-hidden="true" role="dialog">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Close image preview">&times;</button>
+      <img class="lightbox-img" id="lightbox-img" src="" alt="Full view preview">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="script.js?v=500"></script>
 </body>
 </html>
