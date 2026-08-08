@@ -442,14 +442,28 @@
           <!-- Interactive Multi-Media Post Gallery with Continuous Looping Video -->
           <div class="post-media-gallery">
             <div class="post-video-container active" id="post-2-video-box">
-              <video class="continuous-loop-video" autoplay loop muted playsinline poster="assets/arduino_3dprint_assembly.jpg">
+              <video class="continuous-loop-video" id="post-2-video" autoplay loop muted playsinline poster="assets/arduino_3dprint_assembly.jpg">
                 <source src="assets/arduino_hardware_demo.mp4" type="video/mp4">
-                <source src="assets/3dprint_demo.mp4" type="video/mp4">
                 Your browser does not support HTML5 video.
               </video>
               <div class="video-overlay-pill">
                 <span class="pulse-dot green-pulse"></span>
                 <span>▶ CONTINUOUS DEMO VIDEO</span>
+              </div>
+              
+              <!-- Interactive Timeline Slide Bar Controls -->
+              <div class="video-controls-bar">
+                <button class="video-btn play-pause-btn" id="video-play-btn" type="button" aria-label="Play or pause video">
+                  <span class="btn-icon" id="play-btn-icon">❚❚</span>
+                </button>
+                <div class="video-seekbar-wrapper">
+                  <input type="range" class="video-seekbar" id="video-seekbar" min="0" max="100" value="0" step="0.1" aria-label="Video timeline slider">
+                  <div class="seekbar-fill" id="seekbar-fill"></div>
+                </div>
+                <span class="video-time-display" id="video-time-display">0:00 / 0:00</span>
+                <button class="video-btn mute-btn" id="video-mute-btn" type="button" aria-label="Mute or unmute video">
+                  <span class="btn-icon" id="mute-btn-icon">🔇</span>
+                </button>
               </div>
             </div>
 

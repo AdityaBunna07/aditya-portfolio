@@ -372,6 +372,61 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Video Timeline Seekbar & Playback Controls
+  const postVideo = document.querySelector("#post-2-video");
+  const videoPlayBtn = document.querySelector("#video-play-btn");
+  const playBtnIcon = document.querySelector("#play-btn-icon");
+  const videoMuteBtn = document.querySelector("#video-mute-btn");
+  const muteBtnIcon = document.querySelector("#mute-btn-icon");
+  const videoSeekbar = document.querySelector("#video-seekbar");
+  const seekbarFill = document.querySelector("#seekbar-fill");
+  const videoTimeDisplay = document.querySelector("#video-time-display");
+
+  const formatVideoTime = (seconds) => {
+    if (isNaN(seconds)) return "0:00";
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+  };
+
+  if (postVideo && videoSeekbar && seekbarFill && videoTimeDisplay) {
+    postVideo.addEventListener("timeupdate", () => {
+      if (!isNaN(postVideo.duration) && postVideo.duration > 0) {
+        const pct = (postVideo.currentTime / postVideo.duration) * 100;
+        videoSeekbar.value = String(pct);
+        seekbarFill.style.width = `${pct}%`;
+        videoTimeDisplay.textContent = `${formatVideoTime(postVideo.currentTime)} / ${formatVideoTime(postVideo.duration)}`;
+      }
+    });
+
+    videoSeekbar.addEventListener("input", (e) => {
+      if (!isNaN(postVideo.duration) && postVideo.duration > 0) {
+        const val = parseFloat(e.target.value);
+        postVideo.currentTime = (val / 100) * postVideo.duration;
+        seekbarFill.style.width = `${val}%`;
+      }
+    });
+
+    if (videoPlayBtn && playBtnIcon) {
+      videoPlayBtn.addEventListener("click", () => {
+        if (postVideo.paused) {
+          postVideo.play();
+          playBtnIcon.textContent = "❚❚";
+        } else {
+          postVideo.pause();
+          playBtnIcon.textContent = "▶";
+        }
+      });
+    }
+
+    if (videoMuteBtn && muteBtnIcon) {
+      videoMuteBtn.addEventListener("click", () => {
+        postVideo.muted = !postVideo.muted;
+        muteBtnIcon.textContent = postVideo.muted ? "🔇" : "🔊";
+      });
+    }
+  }
+
   // Lightbox Modal Zoom Feature
   const lightboxModal = document.querySelector("#lightbox-modal");
   const lightboxImg = document.querySelector("#lightbox-img");
