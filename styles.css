@@ -1223,7 +1223,8 @@ a {
 .post-video-container {
   position: relative;
   width: 100%;
-  height: 250px;
+  min-height: 280px;
+  max-height: 360px;
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--border-bright);
@@ -1244,8 +1245,10 @@ a {
 .continuous-loop-video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
+  min-height: 280px;
+  max-height: 360px;
+  object-fit: contain;
+  background: #040609;
   display: block;
 }
 
