@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://adityabunna07.github.io/aditya-portfolio/sitemap.xml
