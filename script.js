@@ -84,7 +84,9 @@ document.addEventListener("DOMContentLoaded", () => {
       formStatus.style.color = "#38bdf8";
       formStatus.textContent = "⏳ Sending message...";
 
-      fetch("https://formsubmit.co/ajax/adityabunna08@gmail.com", {
+      const formTarget = "https://formsubmit.co/ajax/" + atob("YWRpdHlhYnVubmEwOEBnbWFpbC5jb20=");
+
+      fetch(formTarget, {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
